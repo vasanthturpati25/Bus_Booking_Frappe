@@ -1,0 +1,47 @@
+{% extends "templates/web.html" %}
+
+{% block page_content %}
+<div class="bb-navbar">
+    <div><a class="bb-brand" href="/booking">🚌 Bus Booking</a></div>
+    <div>
+        <a href="/booking">New Search</a>
+        <a href="#" class="bb-logout-link">Logout</a>
+    </div>
+</div>
+
+<h4 class="mb-3">My Bookings</h4>
+
+{% set status_colors = {
+    "Confirmed": "green", "Pending Payment": "orange",
+    "Completed": "blue", "Cancelled": "red", "Draft": "grey"
+} %}
+
+{% if not bookings %}
+<div class="bb-card">
+    <p class="mb-2">You don't have any bookings yet.</p>
+    <a class="btn bb-btn-navy" href="/booking">Book a Bus</a>
+</div>
+{% else %}
+{% for b in bookings %}
+<div class="bb-card">
+    <div class="bb-schedule-row">
+        <div>
+            <div class="font-weight-bold">{{ b.route_name or b.schedule }}</div>
+            <div class="text-muted small">{{ frappe.utils.format_datetime(b.booking_date, "dd MMM yyyy, hh:mm a") }}</div>
+        </div>
+        <div>
+            <span class="bb-badge bb-badge-{{ status_colors.get(b.status, 'grey') }}">{{ b.status }}</span>
+        </div>
+        <div class="font-weight-bold">&#8377;{{ "%.2f"|format(b.amount) }}</div>
+        <div>
+            {% if b.ticket %}
+            <a class="btn bb-btn-navy" href="/booking/ticket?ticket={{ b.ticket }}">View Ticket</a>
+            {% elif b.status in ("Draft", "Confirmed", "Pending Payment") %}
+            <a class="btn bb-btn-navy" href="/booking/checkout?booking={{ b.name }}">Continue</a>
+            {% endif %}
+        </div>
+    </div>
+</div>
+{% endfor %}
+{% endif %}
+{% endblock %}

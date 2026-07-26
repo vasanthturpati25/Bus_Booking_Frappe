@@ -1,0 +1,78 @@
+{
+  "doctype": "DocType",
+  "name": "Bus Type",
+  "module": "Bus Booking",
+  "custom": 0,
+  "naming_rule": "Expression (old style)",
+  "autoname": "naming_series:",
+  "track_changes": 1,
+  "sort_field": "modified",
+  "sort_order": "DESC",
+  "engine": "InnoDB",
+  "fields": [
+    {
+      "fieldname": "naming_series",
+      "fieldtype": "Select",
+      "label": "Series",
+      "options": "BUST-",
+      "default": "BUST-",
+      "hidden": 1
+    },
+    {
+      "fieldname": "bus_type_name",
+      "fieldtype": "Data",
+      "label": "Bus Type Name",
+      "reqd": 1,
+      "unique": 1,
+      "in_list_view": 1,
+      "in_standard_filter": 1
+    },
+    {
+      "fieldname": "description",
+      "fieldtype": "Small Text",
+      "label": "Description"
+    },
+    {
+      "fieldname": "column_break_1",
+      "fieldtype": "Column Break"
+    },
+    {
+      "fieldname": "default_seat_layout",
+      "fieldtype": "Select",
+      "label": "Default Seat Layout",
+      "options": "2+1\n2+2\n1+1 Sleeper\n2+1 Sleeper",
+      "description": "Used as a default suggestion when creating a Bus of this type"
+    },
+    {
+      "fieldname": "is_active",
+      "fieldtype": "Check",
+      "label": "Is Active",
+      "default": "1",
+      "in_list_view": 1,
+      "in_standard_filter": 1
+    }
+  ],
+  "permissions": [
+    {
+      "role": "System Manager",
+      "read": 1,
+      "write": 1,
+      "create": 1,
+      "delete": 1,
+      "report": 1,
+      "export": 1
+    },
+    {
+      "role": "Operator",
+      "read": 1,
+      "write": 1,
+      "create": 1,
+      "report": 1
+    },
+    {
+      "role": "Customer",
+      "read": 1
+    }
+  ],
+  "links": []
+}

@@ -29,8 +29,19 @@ app_license = "mit"
 # app_include_js = "/assets/bus_booking/js/bus_booking.js"
 
 # include js, css files in header of web template
-# web_include_css = "/assets/bus_booking/css/bus_booking.css"
-# web_include_js = "/assets/bus_booking/js/bus_booking.js"
+# See the matching note on web_include_js below — bump ?v= any time
+# booking.css changes, or browsers keep serving a stale 12-hour-cached copy.
+web_include_css = "/assets/bus_booking/css/booking.css?v=3"
+# NOTE: bump the ?v= query param any time one of these files changes. The
+# dev server's static file middleware caches /assets/* for 12 hours with no
+# built-in versioning for web_include_js (unlike app_include_js, which goes
+# through the content-hashed esbuild bundle) — without a cache-busting
+# param, browsers keep serving a stale copy across edits until the cache
+# naturally expires.
+web_include_js = [
+	"/assets/bus_booking/js/bus_booking.js?v=3",
+	"/assets/bus_booking/js/ai-chat-widget.js?v=1",
+]
 
 # include custom scss in every website theme (without file extension ".scss")
 # website_theme_scss = "bus_booking/public/scss/website"
@@ -57,12 +68,12 @@ app_license = "mit"
 # ----------
 
 # application home page (will override Website Settings)
-# home_page = "login"
+home_page = "booking"
 
 # website user home page (by Role)
-# role_home_page = {
-# 	"Role": "home_page"
-# }
+role_home_page = {
+	"Customer": "booking"
+}
 
 # Generators
 # ----------
@@ -83,7 +94,7 @@ app_license = "mit"
 # ------------
 
 # before_install = "bus_booking.install.before_install"
-# after_install = "bus_booking.install.after_install"
+after_install = "bus_booking.install.after_install"
 
 # Uninstallation
 # ------------
@@ -145,26 +156,27 @@ app_license = "mit"
 # 	}
 # }
 
+# Fixtures
+# --------
+# Records exported to source (apps/bus_booking/bus_booking/fixtures/) so a
+# fresh install/migrate recreates them — without this, the Bus Booking
+# workspace's Quick Stats section would reference Number Cards that don't
+# exist on a new site.
+
+fixtures = [
+	{"dt": "Number Card", "filters": [["module", "=", "Bus Booking"]]},
+]
+
 # Scheduled Tasks
 # ---------------
 
-# scheduler_events = {
-# 	"all": [
-# 		"bus_booking.tasks.all"
-# 	],
-# 	"daily": [
-# 		"bus_booking.tasks.daily"
-# 	],
-# 	"hourly": [
-# 		"bus_booking.tasks.hourly"
-# 	],
-# 	"weekly": [
-# 		"bus_booking.tasks.weekly"
-# 	],
-# 	"monthly": [
-# 		"bus_booking.tasks.monthly"
-# 	],
-# }
+scheduler_events = {
+	"cron": {
+		"*/1 * * * *": [
+			"bus_booking.tasks.expire_seat_holds"
+		]
+	}
+}
 
 # Testing
 # -------

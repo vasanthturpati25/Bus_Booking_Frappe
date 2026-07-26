@@ -1,0 +1,49 @@
+{% extends "templates/web.html" %}
+
+{% block page_content %}
+<div class="bb-navbar">
+    <div><a class="bb-brand" href="/booking">🚌 Bus Booking</a></div>
+    <div>
+        <a href="/booking/my-bookings">My Bookings</a>
+        <a href="#" class="bb-logout-link">Logout</a>
+    </div>
+</div>
+
+<div class="bb-card">
+    <h4 class="mb-1">{{ source_name }} <span class="bb-route-arrow">&#8594;</span> {{ destination_name }}</h4>
+    <div class="text-muted mb-3">
+        {{ route_name }} ·
+        {{ frappe.utils.format_datetime(schedule.departure_time, "dd MMM yyyy, hh:mm a") }} ·
+        &#8377;{{ "%.2f"|format(schedule.fare) }} per seat
+    </div>
+
+    <div class="bb-seat-legend">
+        <span><span class="bb-swatch" style="background:#fff;border:1px solid #c7ccd1;"></span> Available</span>
+        <span><span class="bb-swatch" style="background:#1f3864;"></span> Selected</span>
+        <span><span class="bb-swatch" style="background:#eceff1;"></span> Booked / Locked</span>
+    </div>
+
+    <div id="bb-seat-grid" class="bb-seat-grid"></div>
+
+    <div id="bb-passenger-fields" class="mt-3"></div>
+</div>
+
+<div class="bb-summary-bar">
+    <div>
+        <span id="bb-seat-count">0</span> seat(s) selected ·
+        Total: &#8377;<span id="bb-total-fare">0.00</span>
+    </div>
+    <button id="bb-continue-btn" class="btn bb-btn-navy" disabled>Continue</button>
+</div>
+{% endblock %}
+
+{% block script %}
+<script>
+    window.bb_schedule = {
+        name: "{{ schedule.name }}",
+        fare: {{ schedule.fare }},
+        total_seats: {{ schedule.total_seats }},
+    };
+</script>
+<script src="/assets/bus_booking/js/booking-seats.js"></script>
+{% endblock %}

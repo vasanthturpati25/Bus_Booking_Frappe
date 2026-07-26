@@ -1,0 +1,74 @@
+{% extends "templates/web.html" %}
+
+{% block page_content %}
+<div class="bb-navbar">
+    <div><a class="bb-brand" href="/booking">🚌 Bus Booking</a></div>
+    <div>
+        <a href="/booking/my-bookings">My Bookings</a>
+        <a href="#" class="bb-logout-link">Logout</a>
+    </div>
+</div>
+
+<div class="bb-card">
+    <h4 class="mb-1">{{ route_name }}</h4>
+    <div class="text-muted mb-3">
+        {{ frappe.utils.format_datetime(schedule.departure_time, "dd MMM yyyy, hh:mm a") }} ·
+        Booking {{ booking.name }}
+    </div>
+
+    <table class="table table-sm mb-0">
+        <tr><td>Fare Total</td><td class="text-right">&#8377;{{ "%.2f"|format(booking.fare_total) }}</td></tr>
+        <tr><td>GST</td><td class="text-right">&#8377;{{ "%.2f"|format(booking.gst_amount) }}</td></tr>
+        <tr><td>Discount</td><td class="text-right">-&#8377;{{ "%.2f"|format(booking.discount_amount) }}</td></tr>
+        <tr class="font-weight-bold"><td>Total Payable</td><td class="text-right">&#8377;{{ "%.2f"|format(booking.amount) }}</td></tr>
+    </table>
+</div>
+
+<div id="bb-checkout-action" class="bb-card" data-booking="{{ booking.name }}" data-status="{{ booking.status }}" data-amount="{{ booking.amount }}">
+    {% if booking.status == "Draft" %}
+        <p>Confirm your booking to reserve these seats.</p>
+        <button id="bb-confirm-btn" class="btn bb-btn-navy">Confirm Booking</button>
+
+    {% elif booking.status in ("Confirmed", "Pending Payment") %}
+        {% if booking.status == "Pending Payment" %}
+        <p class="text-danger">Your last payment attempt failed. Your seats are still reserved — please try again.</p>
+        {% else %}
+        <p>Choose a payment method to complete your booking.</p>
+        {% endif %}
+
+        <div class="form-group" style="max-width: 20rem;">
+            <label for="bb-payment-method">Payment Method</label>
+            <select id="bb-payment-method" class="form-control">
+                <option value="Card">Card</option>
+                <option value="UPI">UPI</option>
+                <option value="Net Banking">Net Banking</option>
+                <option value="Wallet">Wallet</option>
+                <option value="Cash">Cash</option>
+            </select>
+        </div>
+        <div class="form-group" id="bb-txn-id-group" style="max-width: 20rem;">
+            <label for="bb-txn-id">Transaction ID</label>
+            <input type="text" id="bb-txn-id" class="form-control">
+        </div>
+
+        {% if razorpay_enabled %}
+        <button id="bb-pay-razorpay-btn" class="btn bb-btn-navy">Pay &#8377;{{ "%.2f"|format(booking.amount) }}</button>
+        {% else %}
+        <p class="text-muted small">Razorpay isn't configured on this site yet (dev mode) — use the buttons below to simulate the outcome.</p>
+        <button id="bb-pay-success-btn" class="btn bb-btn-navy">Simulate Success</button>
+        <button id="bb-pay-failure-btn" class="btn btn-outline-danger">Simulate Failure</button>
+        {% endif %}
+
+    {% else %}
+        <p>This booking is {{ booking.status }}.</p>
+        <a class="btn bb-btn-navy" href="/booking/my-bookings">Back to My Bookings</a>
+    {% endif %}
+</div>
+{% endblock %}
+
+{% block script %}
+{% if razorpay_enabled %}
+<script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+{% endif %}
+<script src="/assets/bus_booking/js/booking-checkout.js"></script>
+{% endblock %}

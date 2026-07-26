@@ -1,0 +1,41 @@
+{
+  "doctype": "DocType",
+  "name": "Route Stop",
+  "module": "Bus Booking",
+  "custom": 0,
+  "istable": 1,
+  "editable_grid": 1,
+  "engine": "InnoDB",
+  "fields": [
+    {
+      "fieldname": "bus_stop",
+      "fieldtype": "Link",
+      "label": "Bus Stop",
+      "options": "Bus Stop",
+      "reqd": 1,
+      "in_list_view": 1
+    },
+    {
+      "fieldname": "sequence",
+      "fieldtype": "Int",
+      "label": "Sequence",
+      "reqd": 1,
+      "in_list_view": 1
+    },
+    {
+      "fieldname": "distance_from_source",
+      "fieldtype": "Float",
+      "label": "Distance From Source (km)",
+      "precision": "2",
+      "in_list_view": 1
+    },
+    {
+      "fieldname": "arrival_offset_minutes",
+      "fieldtype": "Int",
+      "label": "Arrival Offset (minutes)",
+      "description": "Minutes after departure from source at which the bus reaches this stop",
+      "in_list_view": 1
+    }
+  ],
+  "permissions": []
+}

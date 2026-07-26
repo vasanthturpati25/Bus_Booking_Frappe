@@ -1,0 +1,106 @@
+{
+  "doctype": "DocType",
+  "name": "Route",
+  "module": "Bus Booking",
+  "custom": 0,
+  "naming_rule": "Expression (old style)",
+  "autoname": "naming_series:",
+  "track_changes": 1,
+  "sort_field": "modified",
+  "sort_order": "DESC",
+  "engine": "InnoDB",
+  "fields": [
+    {
+      "fieldname": "naming_series",
+      "fieldtype": "Select",
+      "label": "Series",
+      "options": "ROUTE-",
+      "default": "ROUTE-",
+      "hidden": 1
+    },
+    {
+      "fieldname": "route_name",
+      "fieldtype": "Data",
+      "label": "Route Name",
+      "reqd": 1,
+      "in_list_view": 1
+    },
+    {
+      "fieldname": "source",
+      "fieldtype": "Link",
+      "label": "Source",
+      "options": "Bus Stop",
+      "reqd": 1,
+      "in_list_view": 1,
+      "in_standard_filter": 1
+    },
+    {
+      "fieldname": "destination",
+      "fieldtype": "Link",
+      "label": "Destination",
+      "options": "Bus Stop",
+      "reqd": 1,
+      "in_list_view": 1,
+      "in_standard_filter": 1
+    },
+    {
+      "fieldname": "column_break_1",
+      "fieldtype": "Column Break"
+    },
+    {
+      "fieldname": "distance",
+      "fieldtype": "Float",
+      "label": "Distance (km)",
+      "precision": "2",
+      "reqd": 1
+    },
+    {
+      "fieldname": "duration",
+      "fieldtype": "Duration",
+      "label": "Duration",
+      "reqd": 1,
+      "description": "Total scheduled travel time, source to destination"
+    },
+    {
+      "fieldname": "is_active",
+      "fieldtype": "Check",
+      "label": "Is Active",
+      "default": "1",
+      "in_list_view": 1
+    },
+    {
+      "fieldname": "section_break_stops",
+      "fieldtype": "Section Break",
+      "label": "Intermediate Stops"
+    },
+    {
+      "fieldname": "stops",
+      "fieldtype": "Table",
+      "label": "Stops",
+      "options": "Route Stop"
+    }
+  ],
+  "permissions": [
+    {
+      "role": "System Manager",
+      "read": 1,
+      "write": 1,
+      "create": 1,
+      "delete": 1,
+      "report": 1,
+      "export": 1
+    },
+    {
+      "role": "Operator",
+      "read": 1,
+      "write": 1,
+      "create": 1,
+      "report": 1
+    },
+    {
+      "role": "Customer",
+      "read": 1
+    }
+  ],
+  "links": []
+}

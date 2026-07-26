@@ -1,0 +1,323 @@
+:root {
+    --bb-navy: #1f3864;
+    --bb-navy-dark: #16294a;
+}
+
+.bb-navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: var(--bb-navy);
+    color: #fff;
+    padding: 0.75rem 1.25rem;
+    border-radius: 6px;
+    margin-bottom: 1.5rem;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+}
+
+.bb-navbar a {
+    color: #fff;
+    text-decoration: none;
+    margin-left: 1rem;
+    font-size: 0.9rem;
+}
+
+.bb-navbar a:hover {
+    text-decoration: underline;
+}
+
+.bb-navbar .bb-brand {
+    font-weight: 700;
+    font-size: 1.1rem;
+    margin-left: 0;
+}
+
+.bb-hero {
+    background: linear-gradient(135deg, var(--bb-navy), var(--bb-navy-dark));
+    color: #fff;
+    border-radius: 10px;
+    padding: 2rem;
+    margin-bottom: 1.5rem;
+}
+
+.bb-hero h1 {
+    color: #fff;
+    font-weight: 700;
+}
+
+.bb-card {
+    background: #fff;
+    border: 1px solid #e2e5e9;
+    border-radius: 8px;
+    padding: 1.25rem;
+    margin-bottom: 1rem;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.06);
+}
+
+.bb-badge {
+    display: inline-block;
+    padding: 0.2rem 0.6rem;
+    border-radius: 999px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: #fff;
+}
+
+.bb-badge-green { background: #2e7d32; }
+.bb-badge-orange { background: #e65100; }
+.bb-badge-blue { background: #1565c0; }
+.bb-badge-red { background: #c62828; }
+.bb-badge-grey { background: #757575; }
+
+.bb-schedule-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 1rem;
+}
+
+.bb-route-arrow {
+    color: var(--bb-navy);
+    font-size: 1.25rem;
+    margin: 0 0.5rem;
+}
+
+/* Seat grid */
+.bb-seat-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(3rem, 1fr));
+    gap: 0.5rem;
+    max-width: 30rem;
+    margin: 1rem 0;
+}
+
+.bb-seat {
+    border: 1px solid #c7ccd1;
+    border-radius: 6px;
+    background: #fff;
+    padding: 0.5rem 0;
+    text-align: center;
+    cursor: pointer;
+    font-weight: 600;
+    font-size: 0.85rem;
+    user-select: none;
+}
+
+.bb-seat:hover:not(.bb-seat-disabled) {
+    border-color: var(--bb-navy);
+}
+
+.bb-seat-selected {
+    background: var(--bb-navy);
+    color: #fff;
+    border-color: var(--bb-navy);
+}
+
+.bb-seat-disabled {
+    background: #eceff1;
+    color: #b0b7bd;
+    cursor: not-allowed;
+}
+
+.bb-seat-legend {
+    display: flex;
+    gap: 1.25rem;
+    margin-bottom: 0.5rem;
+    font-size: 0.85rem;
+}
+
+.bb-seat-legend span {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+}
+
+.bb-seat-legend .bb-swatch {
+    width: 0.9rem;
+    height: 0.9rem;
+    border-radius: 3px;
+    display: inline-block;
+}
+
+.bb-passenger-row {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    margin-bottom: 0.5rem;
+}
+
+.bb-passenger-row .bb-seat-label {
+    min-width: 3rem;
+    font-weight: 600;
+    color: var(--bb-navy);
+}
+
+.bb-summary-bar {
+    position: sticky;
+    bottom: 0;
+    background: #fff;
+    border-top: 2px solid var(--bb-navy);
+    padding: 1rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 -2px 8px rgba(0, 0, 0, 0.08);
+}
+
+/* Ticket card */
+.bb-ticket {
+    border: 2px solid var(--bb-navy);
+    border-radius: 8px;
+    padding: 1.5rem;
+    background: #fff;
+}
+
+.bb-ticket-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 2px solid var(--bb-navy);
+    padding-bottom: 0.75rem;
+    margin-bottom: 1rem;
+}
+
+.bb-ticket-brand {
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: var(--bb-navy);
+}
+
+.bb-qr-box {
+    text-align: center;
+}
+
+.bb-qr-box img {
+    width: 130px;
+    height: 130px;
+    border: 1px solid #e2e5e9;
+    border-radius: 4px;
+}
+
+.bb-btn-navy {
+    background: var(--bb-navy);
+    border-color: var(--bb-navy);
+    color: #fff;
+}
+
+.bb-btn-navy:hover {
+    background: var(--bb-navy-dark);
+    border-color: var(--bb-navy-dark);
+    color: #fff;
+}
+
+/* Every /booking/* page renders its own complete bb-navbar (brand, My
+   Bookings, Logout). Frappe's base web template additionally renders its
+   own generic "Standard Navbar" (frappe/templates/includes/navbar/navbar.html)
+   above it — a second, unstyled bar with its own separate Login link and,
+   for a logged-in user, its own avatar dropdown containing a "Log out" item
+   that points at /?cmd=web_logout. That's a *different* logout control
+   than the one bus_booking.js hijacks (.bb-logout-link) — clicking it does
+   log the session out, but then lands on Frappe's generic "Logged Out"
+   page instead of back on /booking, which reads as "logout isn't working"
+   against a purpose-built customer site. Hide it on booking pages only. */
+body[data-path^="booking"] > nav.navbar {
+    display: none !important;
+}
+
+/* AI support chat widget (bus_booking/public/js/ai-chat-widget.js) */
+.bb-chat-toggle {
+    position: fixed;
+    right: 1.5rem;
+    bottom: 1.5rem;
+    width: 3.25rem;
+    height: 3.25rem;
+    border-radius: 50%;
+    background: var(--bb-navy);
+    color: #fff;
+    border: none;
+    font-size: 1.4rem;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.25);
+    cursor: pointer;
+    z-index: 1000;
+}
+
+.bb-chat-toggle:hover {
+    background: var(--bb-navy-dark);
+}
+
+.bb-chat-panel {
+    position: fixed;
+    right: 1.5rem;
+    bottom: 5.25rem;
+    width: 20rem;
+    max-width: calc(100vw - 3rem);
+    height: 26rem;
+    max-height: calc(100vh - 8rem);
+    display: none;
+    flex-direction: column;
+    z-index: 1000;
+    padding: 0;
+    overflow: hidden;
+}
+
+.bb-chat-panel.bb-chat-open {
+    display: flex;
+}
+
+.bb-chat-header {
+    background: var(--bb-navy);
+    color: #fff;
+    padding: 0.75rem 1rem;
+    font-weight: 600;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.bb-chat-close {
+    background: none;
+    border: none;
+    color: #fff;
+    font-size: 1.1rem;
+    cursor: pointer;
+    line-height: 1;
+}
+
+.bb-chat-messages {
+    flex: 1;
+    overflow-y: auto;
+    padding: 0.75rem 1rem;
+    font-size: 0.88rem;
+}
+
+.bb-chat-msg {
+    margin-bottom: 0.6rem;
+    line-height: 1.35;
+}
+
+.bb-chat-msg-user {
+    text-align: right;
+    color: var(--bb-navy);
+}
+
+.bb-chat-msg-assistant {
+    text-align: left;
+    color: #333;
+}
+
+.bb-chat-input-row {
+    display: flex;
+    border-top: 1px solid #e2e5e9;
+    padding: 0.5rem;
+    gap: 0.4rem;
+}
+
+.bb-chat-input-row input {
+    flex: 1;
+    border: 1px solid #c7ccd1;
+    border-radius: 6px;
+    padding: 0.4rem 0.6rem;
+    font-size: 0.85rem;
+}

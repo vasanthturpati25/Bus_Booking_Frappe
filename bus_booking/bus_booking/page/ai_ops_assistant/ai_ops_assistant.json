@@ -1,0 +1,17 @@
+{
+  "doctype": "Page",
+  "module": "Bus Booking",
+  "name": "ai-ops-assistant",
+  "page_name": "ai-ops-assistant",
+  "title": "AI Ops Assistant",
+  "standard": "Yes",
+  "system_page": 0,
+  "roles": [
+    {
+      "role": "System Manager"
+    },
+    {
+      "role": "Operator"
+    }
+  ]
+}

@@ -1,0 +1,42 @@
+{
+  "doctype": "DocType",
+  "name": "Booking Seat",
+  "module": "Bus Booking",
+  "custom": 0,
+  "istable": 1,
+  "editable_grid": 1,
+  "engine": "InnoDB",
+  "fields": [
+    {
+      "fieldname": "seat_number",
+      "fieldtype": "Data",
+      "label": "Seat Number",
+      "reqd": 1,
+      "in_list_view": 1
+    },
+    {
+      "fieldname": "passenger_name",
+      "fieldtype": "Data",
+      "label": "Passenger Name",
+      "reqd": 1,
+      "in_list_view": 1,
+      "description": "Name of the individual occupying this seat (may differ from the booking owner for group bookings)"
+    },
+    {
+      "fieldname": "fare",
+      "fieldtype": "Currency",
+      "label": "Fare",
+      "reqd": 1,
+      "in_list_view": 1
+    },
+    {
+      "fieldname": "status",
+      "fieldtype": "Select",
+      "label": "Status",
+      "options": "Booked\nCancelled\nChecked-in",
+      "default": "Booked",
+      "in_list_view": 1
+    }
+  ],
+  "permissions": []
+}

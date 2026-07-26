@@ -1,0 +1,62 @@
+{% extends "templates/web.html" %}
+
+{% block page_content %}
+<div class="bb-navbar">
+    <div><a class="bb-brand" href="/booking">🚌 Bus Booking</a></div>
+    <div>
+        {% if frappe.session.user == "Guest" %}
+            <a href="/booking/login?redirect-to=/booking">Login</a>
+        {% else %}
+            <a href="/booking/my-bookings">My Bookings</a>
+            <a href="#" class="bb-logout-link">Logout</a>
+        {% endif %}
+    </div>
+</div>
+
+<h4 class="mb-3">
+    {% if source_name and destination_name %}
+        {{ source_name }} <span class="bb-route-arrow">&#8594;</span> {{ destination_name }}
+        {% if date %} · {{ date }}{% endif %}
+    {% else %}
+        Search Results
+    {% endif %}
+</h4>
+
+{% if not (source and destination) %}
+<div class="bb-card">
+    <p class="mb-2">Please choose a source and destination to search.</p>
+    <a class="btn bb-btn-navy" href="/booking">Back to Search</a>
+</div>
+{% elif not schedules %}
+<div class="bb-card">
+    <p class="mb-2">No buses found for this route{% if date %} on {{ date }}{% endif %}.</p>
+    <a class="btn bb-btn-navy" href="/booking">New Search</a>
+</div>
+{% else %}
+{% for s in schedules %}
+<div class="bb-card">
+    <div class="bb-schedule-row">
+        <div>
+            <div class="font-weight-bold">{{ s.route_name }}</div>
+            <div class="text-muted small">
+                {{ frappe.utils.format_datetime(s.departure_time, "dd MMM, hh:mm a") }}
+                <span class="bb-route-arrow">&#8594;</span>
+                {{ frappe.utils.format_datetime(s.arrival_time, "dd MMM, hh:mm a") }}
+            </div>
+        </div>
+        <div class="text-center">
+            <div class="font-weight-bold">&#8377;{{ "%.2f"|format(s.fare) }}</div>
+            <div class="text-muted small">per seat</div>
+        </div>
+        <div class="text-center">
+            <div class="font-weight-bold">{{ s.available_seats }} / {{ s.total_seats }}</div>
+            <div class="text-muted small">seats available</div>
+        </div>
+        <div>
+            <a class="btn bb-btn-navy" href="/booking/seats?schedule={{ s.name }}">Select Seats</a>
+        </div>
+    </div>
+</div>
+{% endfor %}
+{% endif %}
+{% endblock %}

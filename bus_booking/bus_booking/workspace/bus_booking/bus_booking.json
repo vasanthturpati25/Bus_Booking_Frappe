@@ -1,0 +1,181 @@
+{
+ "charts": [],
+ "content": "[{\"id\": \"header-main\", \"type\": \"header\", \"data\": {\"text\": \"<span class=\\\"h4\\\"><b>Bus Booking Management</b></span>\", \"col\": 12}}, {\"id\": \"paragraph-main\", \"type\": \"paragraph\", \"data\": {\"text\": \"Manage fleet, routes, staff, schedules, bookings, payments, and tickets.\", \"col\": 12}}, {\"id\": \"spacer-1\", \"type\": \"spacer\", \"data\": {\"col\": 12}}, {\"id\": \"header-stats\", \"type\": \"header\", \"data\": {\"text\": \"<span class=\\\"h5\\\">Quick Stats</span>\", \"col\": 12}}, {\"id\": \"number-card-buses\", \"type\": \"number_card\", \"data\": {\"number_card_name\": \"Total Buses\", \"col\": 3}}, {\"id\": \"number-card-routes\", \"type\": \"number_card\", \"data\": {\"number_card_name\": \"Active Routes\", \"col\": 3}}, {\"id\": \"number-card-schedules\", \"type\": \"number_card\", \"data\": {\"number_card_name\": \"Upcoming Schedules\", \"col\": 3}}, {\"id\": \"number-card-bookings\", \"type\": \"number_card\", \"data\": {\"number_card_name\": \"Confirmed Bookings\", \"col\": 3}}, {\"id\": \"spacer-2\", \"type\": \"spacer\", \"data\": {\"col\": 12}}, {\"id\": \"header-manage\", \"type\": \"header\", \"data\": {\"text\": \"<span class=\\\"h5\\\">Manage</span>\", \"col\": 12}}, {\"id\": \"manage-grid\", \"type\": \"paragraph\", \"data\": {\"text\": \"\\n<style>\\n.bb-modern-wrap {\\n    --bb-border: rgba(0,0,0,.08);\\n    --bb-surface: #ffffff;\\n    --bb-text-muted: #6b7280;\\n}\\n@media (prefers-color-scheme: dark) {\\n    .bb-modern-wrap {\\n        --bb-border: rgba(255,255,255,.10);\\n        --bb-surface: #23262b;\\n        --bb-text-muted: #9ca3af;\\n    }\\n}\\n.bb-modern-grid {\\n    display: grid;\\n    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));\\n    gap: 1.1rem;\\n}\\n.bb-card {\\n    background: var(--bb-surface);\\n    border: 1px solid var(--bb-border);\\n    border-top: 3px solid var(--bb-accent);\\n    border-radius: 14px;\\n    padding: 1.1rem 1.2rem 0.6rem;\\n    box-shadow: 0 1px 2px rgba(0,0,0,.04);\\n    transition: box-shadow .18s ease, transform .18s ease;\\n}\\n.bb-card:hover {\\n    box-shadow: 0 10px 24px rgba(0,0,0,.10);\\n    transform: translateY(-3px);\\n}\\n.bb-card-head {\\n    display: flex;\\n    align-items: center;\\n    gap: 0.6rem;\\n    margin-bottom: 0.65rem;\\n}\\n.bb-card-icon {\\n    font-size: 1.3rem;\\n    width: 2.1rem;\\n    height: 2.1rem;\\n    display: flex;\\n    align-items: center;\\n    justify-content: center;\\n    border-radius: 10px;\\n    background: color-mix(in srgb, var(--bb-accent) 16%, transparent);\\n}\\n.bb-card-title {\\n    font-weight: 600;\\n    font-size: 1rem;\\n}\\n.bb-card-links {\\n    display: flex;\\n    flex-direction: column;\\n}\\n.bb-link-row {\\n    display: flex;\\n    align-items: center;\\n    gap: 0.6rem;\\n    padding: 0.55rem 0.4rem;\\n    border-radius: 8px;\\n    text-decoration: none !important;\\n    color: inherit !important;\\n    border-bottom: 1px solid var(--bb-border);\\n}\\n.bb-card-links a.bb-link-row:last-child {\\n    border-bottom: none;\\n}\\n.bb-link-row:hover {\\n    background: color-mix(in srgb, var(--bb-accent) 10%, transparent);\\n}\\n.bb-link-icon {\\n    font-size: 1rem;\\n    width: 1.4rem;\\n    text-align: center;\\n}\\n.bb-link-label {\\n    flex: 1;\\n    font-size: 0.92rem;\\n}\\n.bb-link-arrow {\\n    color: var(--bb-text-muted);\\n    font-size: 0.85rem;\\n    opacity: 0;\\n    transition: opacity .15s ease;\\n}\\n.bb-link-row:hover .bb-link-arrow {\\n    opacity: 1;\\n}\\n</style>\\n<div class=\\\"bb-modern-wrap\\\">\\n    <div class=\\\"bb-modern-grid\\\">\\n        <div class=\\\"bb-card\\\" style=\\\"--bb-accent: #2490EF\\\">\\n            <div class=\\\"bb-card-head\\\">\\n                <span class=\\\"bb-card-icon\\\">\\ud83d\\ude8c</span>\\n                <span class=\\\"bb-card-title\\\">Fleet & Routes</span>\\n            </div>\\n            <div class=\\\"bb-card-links\\\"><a class=\\\"bb-link-row\\\" href=\\\"/app/bus-type\\\">\\n                <span class=\\\"bb-link-icon\\\">\\ud83d\\udccb</span>\\n                <span class=\\\"bb-link-label\\\">Bus Type</span>\\n                <span class=\\\"bb-link-arrow\\\">&#8594;</span>\\n            </a><a class=\\\"bb-link-row\\\" href=\\\"/app/bus\\\">\\n                <span class=\\\"bb-link-icon\\\">\\ud83d\\ude8c</span>\\n                <span class=\\\"bb-link-label\\\">Bus</span>\\n                <span class=\\\"bb-link-arrow\\\">&#8594;</span>\\n            </a><a class=\\\"bb-link-row\\\" href=\\\"/app/bus-stop\\\">\\n                <span class=\\\"bb-link-icon\\\">\\ud83d\\udccd</span>\\n                <span class=\\\"bb-link-label\\\">Bus Stop</span>\\n                <span class=\\\"bb-link-arrow\\\">&#8594;</span>\\n            </a><a class=\\\"bb-link-row\\\" href=\\\"/app/route\\\">\\n                <span class=\\\"bb-link-icon\\\">\\ud83d\\uddfa\\ufe0f</span>\\n                <span class=\\\"bb-link-label\\\">Route</span>\\n                <span class=\\\"bb-link-arrow\\\">&#8594;</span>\\n            </a></div>\\n        </div>\\n        <div class=\\\"bb-card\\\" style=\\\"--bb-accent: #E67E22\\\">\\n            <div class=\\\"bb-card-head\\\">\\n                <span class=\\\"bb-card-icon\\\">\\ud83d\\udc65</span>\\n                <span class=\\\"bb-card-title\\\">Staff</span>\\n            </div>\\n            <div class=\\\"bb-card-links\\\"><a class=\\\"bb-link-row\\\" href=\\\"/app/driver\\\">\\n                <span class=\\\"bb-link-icon\\\">\\ud83e\\uddd1\\u200d\\u2708\\ufe0f</span>\\n                <span class=\\\"bb-link-label\\\">Driver</span>\\n                <span class=\\\"bb-link-arrow\\\">&#8594;</span>\\n            </a><a class=\\\"bb-link-row\\\" href=\\\"/app/conductor\\\">\\n                <span class=\\\"bb-link-icon\\\">\\ud83d\\udc54</span>\\n                <span class=\\\"bb-link-label\\\">Conductor</span>\\n                <span class=\\\"bb-link-arrow\\\">&#8594;</span>\\n            </a></div>\\n        </div>\\n        <div class=\\\"bb-card\\\" style=\\\"--bb-accent: #29A566\\\">\\n            <div class=\\\"bb-card-head\\\">\\n                <span class=\\\"bb-card-icon\\\">\\ud83d\\uddd3\\ufe0f</span>\\n                <span class=\\\"bb-card-title\\\">Operations</span>\\n            </div>\\n            <div class=\\\"bb-card-links\\\"><a class=\\\"bb-link-row\\\" href=\\\"/app/schedule\\\">\\n                <span class=\\\"bb-link-icon\\\">\\ud83d\\uddd3\\ufe0f</span>\\n                <span class=\\\"bb-link-label\\\">Schedule</span>\\n                <span class=\\\"bb-link-arrow\\\">&#8594;</span>\\n            </a><a class=\\\"bb-link-row\\\" href=\\\"/app/passenger\\\">\\n                <span class=\\\"bb-link-icon\\\">\\ud83d\\udc64</span>\\n                <span class=\\\"bb-link-label\\\">Passenger</span>\\n                <span class=\\\"bb-link-arrow\\\">&#8594;</span>\\n            </a><a class=\\\"bb-link-row\\\" href=\\\"/app/booking\\\">\\n                <span class=\\\"bb-link-icon\\\">\\ud83d\\udcd3</span>\\n                <span class=\\\"bb-link-label\\\">Booking</span>\\n                <span class=\\\"bb-link-arrow\\\">&#8594;</span>\\n            </a><a class=\\\"bb-link-row\\\" href=\\\"/app/payment\\\">\\n                <span class=\\\"bb-link-icon\\\">\\ud83d\\udcb3</span>\\n                <span class=\\\"bb-link-label\\\">Payment</span>\\n                <span class=\\\"bb-link-arrow\\\">&#8594;</span>\\n            </a><a class=\\\"bb-link-row\\\" href=\\\"/app/ticket\\\">\\n                <span class=\\\"bb-link-icon\\\">\\ud83c\\udfab</span>\\n                <span class=\\\"bb-link-label\\\">Ticket</span>\\n                <span class=\\\"bb-link-arrow\\\">&#8594;</span>\\n            </a></div>\\n        </div>\\n    </div>\\n</div>\\n\", \"col\": 12}}]",
+ "creation": "2026-07-24 19:31:21.577724",
+ "custom_blocks": [],
+ "docstatus": 0,
+ "doctype": "Workspace",
+ "hide_custom": 0,
+ "icon": "bus",
+ "idx": 0,
+ "is_hidden": 0,
+ "label": "Bus Booking",
+ "links": [
+  {
+   "hidden": 0,
+   "icon": "bus",
+   "is_query_report": 0,
+   "label": "Fleet & Routes",
+   "link_count": 0,
+   "onboard": 0,
+   "type": "Card Break"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Bus Type",
+   "link_count": 0,
+   "link_to": "Bus Type",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Bus",
+   "link_count": 0,
+   "link_to": "Bus",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Bus Stop",
+   "link_count": 0,
+   "link_to": "Bus Stop",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Route",
+   "link_count": 0,
+   "link_to": "Route",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "icon": "users",
+   "is_query_report": 0,
+   "label": "Staff",
+   "link_count": 0,
+   "onboard": 0,
+   "type": "Card Break"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Driver",
+   "link_count": 0,
+   "link_to": "Driver",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Conductor",
+   "link_count": 0,
+   "link_to": "Conductor",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "icon": "calendar",
+   "is_query_report": 0,
+   "label": "Operations",
+   "link_count": 0,
+   "onboard": 0,
+   "type": "Card Break"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Schedule",
+   "link_count": 0,
+   "link_to": "Schedule",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Passenger",
+   "link_count": 0,
+   "link_to": "Passenger",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Booking",
+   "link_count": 0,
+   "link_to": "Booking",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Payment",
+   "link_count": 0,
+   "link_to": "Payment",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Ticket",
+   "link_count": 0,
+   "link_to": "Ticket",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  }
+ ],
+ "modified": "2026-07-24 20:25:55.294868",
+ "modified_by": "Administrator",
+ "module": "Bus Booking",
+ "name": "Bus Booking",
+ "number_cards": [
+  {
+   "label": "Total Buses",
+   "number_card_name": "Total Buses"
+  },
+  {
+   "label": "Active Routes",
+   "number_card_name": "Active Routes"
+  },
+  {
+   "label": "Upcoming Schedules",
+   "number_card_name": "Upcoming Schedules"
+  },
+  {
+   "label": "Confirmed Bookings",
+   "number_card_name": "Confirmed Bookings"
+  }
+ ],
+ "owner": "Administrator",
+ "public": 1,
+ "quick_lists": [],
+ "roles": [],
+ "sequence_id": 1.0,
+ "shortcuts": [],
+ "title": "Bus Booking"
+}

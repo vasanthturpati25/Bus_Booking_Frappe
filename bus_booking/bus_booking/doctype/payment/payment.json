@@ -1,0 +1,123 @@
+{
+  "doctype": "DocType",
+  "name": "Payment",
+  "module": "Bus Booking",
+  "custom": 0,
+  "is_submittable": 1,
+  "naming_rule": "Expression (old style)",
+  "autoname": "naming_series:",
+  "track_changes": 1,
+  "sort_field": "modified",
+  "sort_order": "DESC",
+  "engine": "InnoDB",
+  "fields": [
+    {
+      "fieldname": "naming_series",
+      "fieldtype": "Select",
+      "label": "Series",
+      "options": "PAY-",
+      "default": "PAY-",
+      "hidden": 1
+    },
+    {
+      "fieldname": "booking",
+      "fieldtype": "Link",
+      "label": "Booking",
+      "options": "Booking",
+      "reqd": 1,
+      "in_list_view": 1,
+      "in_standard_filter": 1
+    },
+    {
+      "fieldname": "column_break_1",
+      "fieldtype": "Column Break"
+    },
+    {
+      "fieldname": "payment_date",
+      "fieldtype": "Datetime",
+      "label": "Payment Date",
+      "default": "now",
+      "read_only": 1,
+      "in_list_view": 1
+    },
+    {
+      "fieldname": "section_break_method",
+      "fieldtype": "Section Break",
+      "label": "Payment Details"
+    },
+    {
+      "fieldname": "payment_method",
+      "fieldtype": "Select",
+      "label": "Payment Method",
+      "options": "Card\nUPI\nNet Banking\nWallet\nCash\nRazorpay",
+      "reqd": 1,
+      "in_list_view": 1,
+      "in_standard_filter": 1
+    },
+    {
+      "fieldname": "transaction_id",
+      "fieldtype": "Data",
+      "label": "Transaction ID",
+      "description": "Gateway-issued reference. Not required for Cash payments."
+    },
+    {
+      "fieldname": "gateway_order_id",
+      "fieldtype": "Data",
+      "label": "Gateway Order ID",
+      "hidden": 1,
+      "read_only": 1,
+      "description": "Razorpay order_id, set when this Payment is created via create_razorpay_order. Lets the guest-accessible webhook (which only knows the order_id, not this doc's name) find the matching Payment row."
+    },
+    {
+      "fieldname": "column_break_2",
+      "fieldtype": "Column Break"
+    },
+    {
+      "fieldname": "amount",
+      "fieldtype": "Currency",
+      "label": "Amount",
+      "reqd": 1,
+      "in_list_view": 1
+    },
+    {
+      "fieldname": "payment_status",
+      "fieldtype": "Select",
+      "label": "Payment Status",
+      "options": "Pending\nSuccess\nFailed\nRefunded",
+      "default": "Pending",
+      "reqd": 1,
+      "in_list_view": 1,
+      "in_standard_filter": 1
+    }
+  ],
+  "permissions": [
+    {
+      "role": "System Manager",
+      "read": 1,
+      "write": 1,
+      "create": 1,
+      "delete": 1,
+      "submit": 1,
+      "cancel": 1,
+      "report": 1,
+      "export": 1
+    },
+    {
+      "role": "Operator",
+      "read": 1,
+      "write": 1,
+      "create": 1,
+      "submit": 1,
+      "report": 1
+    },
+    {
+      "role": "Customer",
+      "read": 1,
+      "write": 1,
+      "create": 1,
+      "submit": 1,
+      "if_owner": 1
+    }
+  ],
+  "links": []
+}

@@ -1,0 +1,75 @@
+{% extends "templates/web.html" %}
+
+{% block page_content %}
+<div class="bb-navbar">
+    <div><a class="bb-brand" href="/booking">🚌 Bus Booking</a></div>
+    <div>
+        {% if frappe.session.user == "Guest" %}
+            <a href="/booking/login?redirect-to=/booking">Login</a>
+        {% else %}
+            <a href="/booking/my-bookings">My Bookings</a>
+            {% if frappe.session.data.user_type == "System User" %}
+            <a href="/app">Desk</a>
+            {% endif %}
+            <a href="#" class="bb-logout-link">Logout</a>
+        {% endif %}
+    </div>
+</div>
+
+<div class="bb-hero">
+    <h1>Book your bus, hassle-free</h1>
+    <p class="mb-0">Search routes, pick your seat, and get an e-ticket in minutes.</p>
+</div>
+
+{% if ai_search_enabled %}
+<div class="bb-card">
+    <label for="bb-ai-search-input">Or just tell us where you're going</label>
+    <div class="form-row align-items-end">
+        <div class="form-group col-md-10">
+            <input type="text" class="form-control" id="bb-ai-search-input"
+                placeholder="e.g. AC bus from Chennai to Bangalore this Friday">
+        </div>
+        <div class="form-group col-md-2">
+            <button type="button" id="bb-ai-search-btn" class="btn btn-block bb-btn-navy">Search</button>
+        </div>
+    </div>
+    <p id="bb-ai-search-msg" class="text-muted small mb-0"></p>
+</div>
+{% endif %}
+
+<div class="bb-card">
+    <form action="/booking/results" method="get">
+        <div class="form-row align-items-end">
+            <div class="form-group col-md-4">
+                <label for="source">From</label>
+                <select class="form-control" id="source" name="source" required>
+                    <option value="" disabled selected>Select source</option>
+                    {% for stop in bus_stops %}
+                    <option value="{{ stop.name }}">{{ stop.stop_name }} ({{ stop.city }})</option>
+                    {% endfor %}
+                </select>
+            </div>
+            <div class="form-group col-md-4">
+                <label for="destination">To</label>
+                <select class="form-control" id="destination" name="destination" required>
+                    <option value="" disabled selected>Select destination</option>
+                    {% for stop in bus_stops %}
+                    <option value="{{ stop.name }}">{{ stop.stop_name }} ({{ stop.city }})</option>
+                    {% endfor %}
+                </select>
+            </div>
+            <div class="form-group col-md-3">
+                <label for="date">Date</label>
+                <input type="date" class="form-control" id="date" name="date" min="{{ today }}" value="{{ today }}">
+            </div>
+            <div class="form-group col-md-1">
+                <button type="submit" class="btn btn-block bb-btn-navy">Search</button>
+            </div>
+        </div>
+    </form>
+</div>
+{% endblock %}
+
+{% block script %}
+<script src="/assets/bus_booking/js/booking-search.js"></script>
+{% endblock %}
